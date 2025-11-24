@@ -1,0 +1,228 @@
+body {
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(to bottom, #5c94fc, #87ceeb);
+  font-family: 'Courier New', Courier, monospace;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100vh;
+}
+
+.game-container {
+  background: #fff;
+  border: 3px solid #000;
+  border-radius: 10px;
+  padding: 10px;
+  box-shadow: 0 4px 8px #000;
+}
+
+.ui {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-size: 18px;
+  font-weight: bold;
+  min-width: 800px;
+}
+
+#game-area {
+  position: relative;
+  width: 800px;
+  height: 400px;
+  background: linear-gradient(to bottom, #5c94fc 80%, #22bb22 80%, #22bb22 100%);
+  border: 2px solid #333;
+  overflow: hidden;
+}
+
+#mario {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  background-image: url('imgs/mario.png');
+  background-size: contain;
+  object-fit: fill;
+  background-repeat: no-repeat;
+  z-index: 100;
+}
+
+#mario.big {
+  width: 40px;
+  height: 40px;
+  background-image: url('imgs/mario.png');
+}
+
+.platform {
+  position: absolute;
+  background-size: 20px 20px;
+  background-image: url('https://mario.wiki.gallery/images/b/ba/Brick_wall_SMB2_NES.png?download');
+}
+  
+
+.platform.ground {
+  position: absolute;
+  background-size: 20px 20px;
+  background-image: url('https://mario.wiki.gallery/images/thumb/f/fb/NSMBW_Brick_Block_Artwork.png/120px-NSMBW_Brick_Block_Artwork.png');
+  /* background-repeat: no-repeat; */
+}
+
+.platform.floating {
+  position: absolute;
+  background-size: 20px 20px;
+  background-image: url('https://mario.wiki.gallery/images/thumb/f/fb/NSMBW_Brick_Block_Artwork.png/120px-NSMBW_Brick_Block_Artwork.png');
+}
+
+.platform.blue {
+  position: absolute;
+  background-size: 20px 20px;
+  background-image: url('https://mario.wiki.gallery/images/e/e4/NSMB_Underground_Brick_Block.png?download');
+}
+
+.enemy.brown {
+    position: absolute;
+  width: 20px;
+  height: 20px;
+  background-image: url('https://mario.wiki.gallery/images/7/7d/SMBW_Goomba.png?download');
+  background-size: contain;
+  object-fit: fill;
+  background-repeat: no-repeat;
+}
+
+.enemy.purple {
+    position: absolute;
+  width: 20px;
+  height: 20px;
+  background-image: url('https://mario.wiki.gallery/images/7/7d/SMBW_Goomba.png?download');
+  background-size: contain;
+  object-fit: fill;
+  /* background-repeat: no-repeat; */
+}
+
+.mushroom {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background-image: url('https://mario.wiki.gallery/images/4/48/SMP_Dash_Mushroom.png?download');
+}
+
+.coin {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background-image: url('https://mario.wiki.gallery/images/1/10/MKW_Coin_Roulette.png?download');
+  background-size: contain;
+  object-fit: fill;
+  background-repeat: no-repeat;
+  animation: coinSpin 1s linear infinite;
+}
+
+@keyframes coinSpin  {
+  0% {
+    transform: rotateY(0deg);
+  }
+  100% {
+    transform: rotateY(360deg);
+  }
+}
+
+.surprise-block {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background-image: url('https://mario.wiki.gallery/images/7/7f/Question_Block_-_Nintendo_JP_website.png?download');
+  background-size: contain;
+  object-fit: fill;
+  /* background-repeat: no-repeat; */
+}
+
+.surprise-block.hit {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background-image: url('https://mario.wiki.gallery/images/9/97/NSMBW_Empty_Block_Artwork.png?download');
+  background-size: contain;
+  object-fit: fill;
+  /* background-repeat: no-repeat; */
+}
+
+.pipe {
+    position: absolute;
+  width: 40px;
+  height: 40px;
+}
+
+.pipe-top {
+    position: absolute;
+  width: 20px;
+  height: 20px;
+  top: 0;
+  left: 0;
+  background-image: url('https://mario.wiki.gallery/images/5/55/SMPJ_Pipe_Render.png?download');
+  background-size: contain;
+  object-fit: fill;
+  /* background-repeat: no-repeat; */
+}
+.pipe-top-right {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  top: 0;
+  right: 0;
+  background-image: url('https://mario.wiki.gallery/images/5/55/SMPJ_Pipe_Render.png?download');
+  background-size: contain;
+  object-fit: fill;
+}
+
+.pipe-bottom {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  bottom: 0;
+  left: 0;
+  background-image: url('https://mario.wiki.gallery/images/5/55/SMPJ_Pipe_Render.png?download');
+  background-size: contain;
+  object-fit: fill;
+}
+
+.pipe-bottom-right {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  bottom: 0;
+  right: 0;
+  background-image: url('https://mario.wiki.gallery/images/5/55/SMPJ_Pipe_Render.png?download');
+  background-size: contain;
+  object-fit: fill;
+}
+
+.controls {
+  margin-top: 15px;
+  text-align: center;
+  font-size: 14px;
+}
+
+#game-over {
+  position: absolute;
+  top: 50%;
+  border: 3px solid #fff;
+  background: rgba(0, 0, 0, 0.9);
+  color: #fff;
+  padding: 30px;
+  border-radius: 10px;
+  text-align: center;
+  z-index: 1000;
+  display: none;
+}
+
+#restart-button {
+  background-color: #ff6b6b;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  margin: 10px;
+}
+
+#restart-button:hover {
+  background-color: #ff5252;
+}
